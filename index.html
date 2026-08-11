@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EEF0EE">
+<title>90 días — Market Research</title>
+<style>
+  :root{
+    --bg:#EEF0EE; --card:#FFFFFF; --ink:#17293A; --dim:#5C6C7C; --faint:#93A1AE;
+    --rule:#D6DCE1; --rulesoft:#E6EAED; --blue:#0F5BD7; --yellow:#F2B01E;
+    --green:#2E7D53; --greensoft:#CBE3D4; --red:#C24238;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 12px 40px}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:16px}
+
+  .head{border-bottom:2px solid var(--ink);padding:16px 16px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+  .eyebrow{color:var(--blue);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+  h1{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+  .dates{color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:2px}
+  .stamp{border:2px solid var(--yellow);font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:3px;transform:rotate(-2deg)}
+
+  .fields{display:grid;grid-template-columns:repeat(2,1fr);font-family:var(--mono)}
+  @media(min-width:560px){.fields{grid-template-columns:repeat(5,1fr)}}
+  .field{border-right:1px solid var(--rulesoft);border-top:1px solid var(--rulesoft);padding:10px 16px}
+  .field .lbl{color:var(--faint);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+  .field .val{font-size:19px;font-weight:700}
+  .field .val.blue{color:var(--blue)}
+
+  .grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:12px}
+  .cell{aspect-ratio:1;border-radius:3px;border:1.5px solid var(--rule);background:var(--card);cursor:pointer;padding:0}
+  .cell.part{background:var(--greensoft);border-color:var(--green)}
+  .cell.full{background:var(--green);border-color:var(--green)}
+  .cell.late{border-color:var(--red)}
+  .cell.wknd{opacity:.45}
+  .cell.today{box-shadow:0 0 0 2px var(--yellow)}
+  .cell.sel{border-color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:0 12px 12px;color:var(--dim);font-family:var(--mono);font-size:10px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+  .fase{display:flex;align-items:baseline;gap:8px;margin:0 4px 8px;flex-wrap:wrap}
+  .fase .n{background:var(--blue);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px}
+  .fase .name{font-size:14px;font-weight:600}
+  .fase .goal{color:var(--dim);font-size:12px}
+
+  .dayhead{border-bottom:1px solid var(--rule);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .daynum{font-family:var(--mono);color:var(--blue);font-weight:700;font-size:14px}
+  .daydate{font-size:14px;text-transform:capitalize}
+  .tag{background:var(--yellow);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:3px}
+  .nav{display:flex;gap:6px}
+  .nav button{border:1px solid var(--rule);background:none;color:var(--dim);font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:3px;cursor:pointer}
+
+  ul.tasks{list-style:none;padding:4px 16px}
+  ul.tasks li{border-bottom:1px dashed var(--rulesoft)}
+  ul.tasks li:last-child{border-bottom:none}
+  .task{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:none;padding:10px 0;cursor:pointer;font:inherit;color:inherit}
+  .box{width:18px;height:18px;border:2px solid var(--faint);border-radius:3px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+  .task.on .box{background:var(--green);border-color:var(--green)}
+  .task .txt{font-size:14px;line-height:1.4}
+  .task.on .txt{color:var(--faint);text-decoration:line-through}
+
+  .metrics{border-top:1px solid var(--rule);background:#FAFBFA;padding:12px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .metrics label{display:block;color:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .metrics input{width:100%;border:1px solid var(--rule);border-radius:3px;padding:6px 8px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--card)}
+
+  .notes{border-top:1px solid var(--rule);padding:12px 16px}
+  .notes label{display:block;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .notes textarea{width:100%;border:1px solid var(--rule);border-radius:3px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);resize:vertical;min-height:70px}
+
+  .foot{color:var(--dim);font-size:12px;line-height:1.5;margin-top:16px;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Orden de trabajo · market research</div>
+        <h1>Electricistas — 90 días</h1>
+        <div class="dates">10 AGO — 07 NOV 2026 · CHARLOTTE / TAMPA / ORLANDO</div>
+      </div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="fields" id="fields"></div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--green)"></i>cerrado</span>
+      <span><i class="sw" style="border:2px solid var(--yellow)"></i>hoy</span>
+      <span><i class="sw" style="border:2px solid var(--red)"></i>pasó sin cerrar</span>
+    </div>
+  </div>
+
+  <div class="fase" id="fase"></div>
+  <div class="card" id="daycard"></div>
+
+  <div class="foot">
+    Solo las entrevistas cuentan como evidencia. Reviews, foros y podcasts son preparación
+    para preguntar mejor, no prueba de nada.
+  </div>
+</div>
+
+<script>
+const START = new Date(2026,7,10), TOTAL = 90, KEY = "plan90";
+
+const FASES = [
+  {n:1,from:1,to:5,name:"Cargar el embudo",goal:"150 toques enviados, 0 follow-ups vencidos"},
+  {n:2,from:6,to:19,name:"Volumen de contacto",goal:"Leer el canal y hacer las primeras 4-6 entrevistas"},
+  {n:3,from:20,to:40,name:"Entrevistas a volumen",goal:"Llegar a 25-30 entrevistas registradas"},
+  {n:4,from:41,to:54,name:"Síntesis y oferta",goal:"Matriz de dolor cerrada y oferta v1 escrita"},
+  {n:5,from:55,to:75,name:"Construir expertise",goal:"Dominar el mecanismo que resuelve el dolor elegido"},
+  {n:6,from:76,to:90,name:"Pilotos",goal:"2 pilotos corriendo con baseline medido"},
+];
+
+const ENT = [
+  "Rants de contractors sobre Angi/Thumbtack en Trustpilot y Reddit. 10 citas textuales.",
+  "1 episodio de podcast de dueños (Service Business Mastery / Masters of Home Service). 5 frases textuales.",
+  "Copy de agencias gringas del nicho (Scorpion, CraftJack, 99 Calls). Qué problema dicen resolver.",
+  "Ofertas de Indeed en tus metros: quién contrata técnicos vs oficina vs nadie.",
+  "Reviews de 1-2 estrellas de 5 shops. Un tema por shop, no una fila por review.",
+  "Demos de Housecall Pro y Jobber en YouTube. Qué hace el software por dentro.",
+  "Registro de licencias (FL DBPR / NC Board). Cómo se estructura un shop legalmente.",
+  "Foro Electrician Talk, sección de negocio. Vocabulario y quejas de dueños.",
+  "Facebook Ad Library: qué anuncian los shops de tu lista y con qué mensaje.",
+  "Releer el Language Doc completo de corrido. Sin escribir conclusiones todavía.",
+];
+
+const HITOS = {
+  1:{tag:"Día 1",tasks:["26 correos enviados — no mandes más hoy","Limpiar la lista de Apollo: fuera HVAC, industriales, staffing","Language Doc: 10 citas de rants sobre Angi"]},
+  5:{tag:"Revisión de ejecución",tasks:["¿Llegaste a 150 toques esta semana?","¿0 follow-ups vencidos?","Contar respuestas — NO sacar conclusiones todavía"]},
+  8:{tag:"Decisión del canal",tasks:["Con ~100 toques con F1 hecho, calcular % de respuesta","8%+ → sube a 35-40/día | 3-7% → suma formulario web | <3% → mata el email y prioriza teléfono","F2 de los primeros 26. Después del F2 no insistes más"]},
+  19:{tag:"Cierre de fase",tasks:["Escribir en una hoja: los 3 dolores que crees que existen","Guardarla y no volver a mirarla hasta la fase 4"]},
+  25:{tag:"Checkpoint entrevista #10",tasks:["¿Qué tema se repitió en 5 o más entrevistas?","¿Cuál se dijo con más rabia?","¿En cuántas había evidencia de haber pagado antes por resolverlo?","Desde la #11: mismo script, pero 3-4 min extra de extensores en ese tema"]},
+  28:{tag:"Checkpoint del sprint",tasks:["Revisar colchón acumulado y pipeline real","Decidir si el negocio ya necesita más horas o el empleo sigue igual"]},
+  40:{tag:"Corte de entrevistas",tasks:["Contar entrevistas válidas (50%+ homeowner)","Si vas por debajo de 20, extiende una semana antes de sintetizar"]},
+  41:{tag:"Matriz de dolor",tasks:["Filtrar el Language Doc solo por entrevistas","Llenar la matriz: menciones / intensidad / ya pagaron / revenue directo / lo puedo entregar solo"]},
+  45:{tag:"Elección del problema",tasks:["Elegir el dolor que cumple las 3: muchos + con emoción + ya pagaron","Escribirlo en las palabras de ellos, no en lenguaje de marketing"]},
+  50:{tag:"Oferta v1",tasks:["Una página: para quién / qué problema / qué entregas / en cuánto tiempo / cómo se mide / qué garantía"]},
+  53:{tag:"Enviar el summary",tasks:["Mandar el resumen prometido a todos los entrevistados","Marcar los 3-5 que más reaccionaron al dolor elegido — son tus candidatos a piloto"]},
+  55:{tag:"Definir el mecanismo",tasks:["Escribir el sistema paso a paso que resuelve el dolor, no el servicio","Ejemplo: captura del quote + 5 toques en 14 días + registro + reporte semanal"]},
+  68:{tag:"Construir en activo propio",tasks:["Montar el mecanismo completo de punta a punta en un caso propio","Documentar cada paso con capturas → este es tu SOP de entrega"]},
+  76:{tag:"Abrir pilotos",tasks:["Contactar a los candidatos marcados en el día 53","Contrato de una página, 30 días, métrica única y explícita"]},
+  78:{tag:"Baseline",tasks:["Medir el número base ANTES de tocar nada","Sin baseline no hay case study, solo anécdota"]},
+  90:{tag:"Revisión de los 90 días",tasks:["¿Cuál es el problema #1 y con cuánta evidencia?","¿A quién exactamente se lo vendo?","¿Qué entrego y cómo se mide?","¿Qué expertise domino y en qué nivel?","¿Qué pilotos corren y qué números llevan?"]},
+};
+
+function buildDay(i){
+  const date = new Date(START); date.setDate(START.getDate()+i-1);
+  const dow = date.getDay();
+  const fase = FASES.find(f=>i>=f.from&&i<=f.to)||FASES[5];
+  const weekend = dow===0||dow===6;
+  if(HITOS[i]) return {i,date,fase,weekend,tag:HITOS[i].tag,tasks:HITOS[i].tasks};
+  if(weekend) return {i,date,fase,weekend,tag:"Fin de semana",
+    tasks: dow===6
+      ? ["Descanso. Opcional: 30 min armando la lista de la semana que viene"]
+      : ["Descanso. Revisar si quedó alguna respuesta sin contestar"]};
+  const ent = ENT[(i-1)%ENT.length];
+  if(fase.n<=2) return {i,date,fase,weekend,tag:null,tasks:[
+    "9:20 — Responder primero a quien haya contestado anoche",
+    "30 contactos nuevos, primera línea personalizada con algo real de su web",
+    "Follow-ups que tocan hoy (F1 a los 3 días, F2 a los 7). Van antes que los correos nuevos",
+    "Entrevistas agendadas — si entra una, todo lo demás cede",
+    "Entendimiento: "+ent]};
+  if(fase.n===3) return {i,date,fase,weekend,tag:null,tasks:[
+    "Entrevistas primero. Si hay 3 agendadas, hoy no mandas correos",
+    "Log de cada entrevista dentro de los 10 min: dolores, citas textuales, intensidad 1-3, ¿ya pagó antes?",
+    "Pregunta de referido al cerrar cada llamada — vale por 30 correos",
+    "Outreach de mantenimiento con lo que sobre del bloque",
+    "Entendimiento: "+ent]};
+  if(fase.n===4) return {i,date,fase,weekend,tag:null,tasks:[
+    "Transcribir y etiquetar las entrevistas que falten",
+    "Actualizar la matriz de dolor con lo nuevo",
+    "Seguir entrevistando si hay agendadas — la síntesis no cierra la puerta"]};
+  if(fase.n===5) return {i,date,fase,weekend,tag:null,tasks:[
+    "1 hora de la expertise elegida (solo esa, no las cinco rutas)",
+    "Aplicar lo aprendido al SOP de entrega: un paso documentado por día",
+    "Conversaciones con candidatos a piloto"]};
+  return {i,date,fase,weekend,tag:null,tasks:[
+    "Entrega del piloto: ejecutar el mecanismo",
+    "Registrar el número del día contra el baseline",
+    "Nota semanal al dueño del piloto — la comunicación es la mitad del servicio"]};
+}
+
+const DIAS = Array.from({length:TOTAL},(_,k)=>buildDay(k+1));
+
+function todayIndex(){
+  const now=new Date();
+  const a=new Date(START.getFullYear(),START.getMonth(),START.getDate());
+  const b=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.min(Math.max(Math.round((b-a)/864e5)+1,1),TOTAL);
+}
+
+let state = {done:{},metrics:{},notes:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw) state=JSON.parse(raw); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+
+let sel = todayIndex();
+const today = todayIndex();
+const fmt = d=>d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+
+const dayDone = d=>d.tasks.every((_,k)=>state.done[d.i+":"+k]);
+const dayPart = d=>d.tasks.some((_,k)=>state.done[d.i+":"+k]);
+
+function totals(){
+  let t=0,r=0,e=0;
+  Object.values(state.metrics).forEach(m=>{t+=+m.toques||0;r+=+m.respuestas||0;e+=+m.entrevistas||0;});
+  return {t,r,e};
+}
+
+function render(){
+  document.getElementById("stamp").textContent = "Día "+today+" / 90";
+
+  const {t,r,e} = totals();
+  const closed = DIAS.filter(dayDone).length;
+  const rate = t>0 ? ((r/t)*100).toFixed(1)+"%" : "—";
+  document.getElementById("fields").innerHTML =
+    field("Días cerrados",closed)+field("Toques",t)+field("Respuestas",r)+
+    field("% resp",rate)+field("Entrevistas",e,true);
+
+  const g = document.getElementById("grid"); g.innerHTML="";
+  DIAS.forEach(day=>{
+    const b=document.createElement("button");
+    b.className="cell";
+    const full=dayDone(day), part=!full&&dayPart(day);
+    if(full)b.classList.add("full");
+    else if(part)b.classList.add("part");
+    else if(day.i<today&&!day.weekend)b.classList.add("late");
+    if(day.weekend&&!full&&!part)b.classList.add("wknd");
+    if(day.i===today)b.classList.add("today");
+    if(day.i===sel)b.classList.add("sel");
+    b.title="Día "+day.i;
+    b.onclick=()=>{sel=day.i;render();};
+    g.appendChild(b);
+  });
+
+  const d=DIAS[sel-1];
+  document.getElementById("fase").innerHTML =
+    '<span class="n">F'+d.fase.n+'</span><span class="name">'+d.fase.name+
+    '</span><span class="goal">· '+d.fase.goal+'</span>';
+
+  const m=state.metrics[sel]||{};
+  let html = '<div class="dayhead"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+
+    '<span class="daynum">Nº '+String(d.i).padStart(2,"0")+'</span>'+
+    '<span class="daydate">'+fmt(d.date)+'</span>'+
+    (d.tag?'<span class="tag">'+d.tag+'</span>':'')+
+    '</div><div class="nav">'+
+    '<button onclick="go(-1)">←</button><button onclick="goToday()">Hoy</button><button onclick="go(1)">→</button>'+
+    '</div></div><ul class="tasks">';
+  d.tasks.forEach((task,k)=>{
+    const on = !!state.done[d.i+":"+k];
+    html += '<li><button class="task'+(on?" on":"")+'" onclick="toggle('+k+')">'+
+      '<span class="box">'+(on?"✓":"")+'</span><span class="txt">'+task+'</span></button></li>';
+  });
+  html += '</ul><div class="metrics">'+
+    num("Toques","toques",m.toques)+num("Respuestas","respuestas",m.respuestas)+num("Entrevistas","entrevistas",m.entrevistas)+
+    '</div><div class="notes"><label>Lo que aprendiste hoy</label>'+
+    '<textarea rows="3" placeholder="Citas textuales, patrones, con quién hablaste…" '+
+    'oninput="note(this.value)">'+(state.notes[sel]||"")+'</textarea></div>';
+  document.getElementById("daycard").innerHTML = html;
+}
+
+function field(l,v,blue){return '<div class="field"><div class="lbl">'+l+'</div><div class="val'+(blue?" blue":"")+'">'+v+'</div></div>';}
+function num(l,f,v){return '<div><label>'+l+'</label><input type="number" inputmode="numeric" min="0" value="'+(v??"")+'" oninput="metric(\''+f+'\',this.value)"></div>';}
+
+window.toggle=(k)=>{const key=sel+":"+k; if(state.done[key])delete state.done[key];else state.done[key]=1; save(); render();};
+window.metric=(f,v)=>{state.metrics[sel]={...(state.metrics[sel]||{}),[f]:v===""?"":+v}; save();
+  const {t,r,e}=totals(); const rate=t>0?((r/t)*100).toFixed(1)+"%":"—";
+  document.getElementById("fields").innerHTML=field("Días cerrados",DIAS.filter(dayDone).length)+field("Toques",t)+field("Respuestas",r)+field("% resp",rate)+field("Entrevistas",e,true);};
+window.note=(v)=>{state.notes[sel]=v; save();};
+window.go=(dir)=>{sel=Math.min(Math.max(sel+dir,1),TOTAL); render();};
+window.goToday=()=>{sel=today; render();};
+
+render();
+</script>
+</body>
+</html>
