@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#EEF0EE">
-<title>90 días — Market Research</title>
+<title>90 días — Llamadas en frío</title>
 <style>
   :root{
     --bg:#EEF0EE; --card:#FFFFFF; --ink:#17293A; --dim:#5C6C7C; --faint:#93A1AE;
@@ -17,30 +17,42 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px;margin:0 auto;padding:20px 12px 40px}
-  .card{background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 12px 48px}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:14px}
 
   .head{border-bottom:2px solid var(--ink);padding:16px 16px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
   .eyebrow{color:var(--blue);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
-  h1{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
-  .dates{color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:2px}
-  .stamp{border:2px solid var(--yellow);font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:3px;transform:rotate(-2deg)}
+  h1{font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
+  .dates{color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:3px}
+  .stamp{border:2px solid var(--yellow);font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:3px;transform:rotate(-2deg);white-space:nowrap}
 
   .fields{display:grid;grid-template-columns:repeat(2,1fr);font-family:var(--mono)}
-  @media(min-width:560px){.fields{grid-template-columns:repeat(5,1fr)}}
-  .field{border-right:1px solid var(--rulesoft);border-top:1px solid var(--rulesoft);padding:10px 16px}
+  @media(min-width:600px){.fields{grid-template-columns:repeat(4,1fr)}}
+  .field{border-right:1px solid var(--rulesoft);border-top:1px solid var(--rulesoft);padding:10px 14px}
   .field .lbl{color:var(--faint);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
-  .field .val{font-size:19px;font-weight:700}
+  .field .val{font-size:19px;font-weight:700;line-height:1.2}
   .field .val.blue{color:var(--blue)}
+  .field .goal{font-size:9px;color:var(--faint)}
+
+  .sect{padding:12px 16px;border-bottom:1px solid var(--rulesoft)}
+  .sect:last-child{border-bottom:none}
+  .sect h2{font-size:11px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+
+  .frow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--rulesoft)}
+  .frow:last-child{border-bottom:none}
+  .frow .n{font-family:var(--mono);font-weight:700;font-size:15px;text-align:right;min-width:56px}
+  .frow .g{font-family:var(--mono);font-size:10px;color:var(--faint);min-width:62px;text-align:right}
+  .frow.ok .n{color:var(--green)}
+  .frow.low .n{color:var(--red)}
 
   .grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:12px}
   .cell{aspect-ratio:1;border-radius:3px;border:1.5px solid var(--rule);background:var(--card);cursor:pointer;padding:0}
   .cell.part{background:var(--greensoft);border-color:var(--green)}
   .cell.full{background:var(--green);border-color:var(--green)}
   .cell.late{border-color:var(--red)}
-  .cell.wknd{opacity:.45}
+  .cell.wknd{opacity:.42}
   .cell.today{box-shadow:0 0 0 2px var(--yellow)}
-  .cell.sel{border-color:var(--ink)}
+  .cell.sel{border-color:var(--ink);border-width:2px}
   .legend{display:flex;flex-wrap:wrap;gap:14px;padding:0 12px 12px;color:var(--dim);font-family:var(--mono);font-size:10px}
   .legend span{display:flex;align-items:center;gap:6px}
   .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -68,27 +80,56 @@
 
   .metrics{border-top:1px solid var(--rule);background:#FAFBFA;padding:12px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .metrics label{display:block;color:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
-  .metrics input{width:100%;border:1px solid var(--rule);border-radius:3px;padding:6px 8px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--card)}
+  .metrics input{width:100%;border:1px solid var(--rule);border-radius:3px;padding:6px 8px;font-family:var(--mono);font-size:15px;color:var(--ink);background:var(--card)}
 
   .notes{border-top:1px solid var(--rule);padding:12px 16px}
   .notes label{display:block;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
   .notes textarea{width:100%;border:1px solid var(--rule);border-radius:3px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);resize:vertical;min-height:70px}
 
-  .foot{color:var(--dim);font-size:12px;line-height:1.5;margin-top:16px;padding:0 4px}
+  .rules{padding:6px 16px 14px}
+  .rules li{font-size:13px;line-height:1.55;margin-left:16px;margin-bottom:5px;color:var(--dim)}
+  .rules li b{color:var(--ink)}
+
+  .archive{background:#F6F7F6;border:1px dashed var(--rule);border-radius:6px;padding:12px 16px;margin-bottom:14px}
+  .archive h3{font-size:10px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .archive p{font-size:13px;color:var(--dim);line-height:1.55}
+  .archive b{color:var(--ink)}
+
+  .foot{color:var(--dim);font-size:12px;line-height:1.55;margin-top:14px;padding:0 4px}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <div class="card">
     <div class="head">
       <div>
-        <div class="eyebrow">Orden de trabajo · market research</div>
+        <div class="eyebrow">Orden de trabajo · llamadas en frío</div>
         <h1>Electricistas — 90 días</h1>
-        <div class="dates">10 AGO — 07 NOV 2026 · CHARLOTTE / TAMPA / ORLANDO</div>
+        <div class="dates">10 AGO — 07 NOV 2026 · HOUSTON / CHICAGO / PHOENIX</div>
       </div>
       <div class="stamp" id="stamp"></div>
     </div>
     <div class="fields" id="fields"></div>
+  </div>
+
+  <div class="card">
+    <div class="sect">
+      <h2>Embudo acumulado — desde el día 9</h2>
+      <div id="funnel"></div>
+    </div>
+    <div class="sect">
+      <h2>Qué te está diciendo el embudo</h2>
+      <div id="diag" style="font-size:13px;line-height:1.6;color:var(--dim)"></div>
+    </div>
+  </div>
+
+  <div class="archive">
+    <h3>Cerrado — semana de email (días 1-5)</h3>
+    <p><b>150 correos, 2 rebotes, 1 respuesta negativa, 0 entrevistas.</b>
+    Diagnóstico: contenido limpio (Mail-Tester 10/10), pero 65% cayó en spam por reputación
+    del remitente. El canal no queda descartado para siempre — queda descartado
+    <b>desde un Gmail personal</b>. Retomarlo exige dominio propio y warmup.</p>
   </div>
 
   <div class="card">
@@ -103,181 +144,261 @@
   <div class="fase" id="fase"></div>
   <div class="card" id="daycard"></div>
 
+  <div class="card">
+    <div class="sect"><h2>Reglas que no se negocian</h2></div>
+    <ul class="rules">
+      <li><b>Marcación manual, uno por uno.</b> Nada de autodialer — es lo único que Dialpad prohíbe explícitamente.</li>
+      <li><b>Máximo 1 buzón por shop</b> en los 4 intentos. Más es acoso y quema el número.</li>
+      <li><b>Nunca el mismo número dos veces el mismo día.</b> Mínimo 3 días entre intentos.</li>
+      <li><b>Rota el horario entre intentos.</b> Si no contestó a las 8 AM, el siguiente va a las 4 PM.</li>
+      <li><b>Empieza por Phoenix.</b> Tu 9:20 son sus 7:20 — antes del primer trabajo. Es tu mejor ventana del día.</li>
+      <li><b>La entrevista manda.</b> Si entra una, las marcadas del día ceden.</li>
+      <li><b>Loguea en los 10 minutos siguientes.</b> La cita textual, con sus palabras, no tu resumen.</li>
+      <li><b>No juzgues el canal antes de 100 marcadas.</b> Antes de eso solo mides ejecución.</li>
+      <li><b>Un cambio a la vez.</b> Si tocas script y horario juntos, no vas a saber cuál movió el número.</li>
+    </ul>
+  </div>
+
   <div class="foot">
-    Solo las entrevistas cuentan como evidencia. Reviews, foros y podcasts son preparación
-    para preguntar mejor, no prueba de nada.
+    Solo las entrevistas cuentan como evidencia. Marcadas y conversaciones son actividad —
+    necesarias, pero no son el resultado.
   </div>
 </div>
 
 <script>
-const START = new Date(2026,7,10), TOTAL = 90, KEY = "plan90";
+var START=new Date(2026,7,10), TOTAL=90, KEY="plan90v2";
+var META={dials:30, owners:7, booked:1};
 
-const FASES = [
-  {n:1,from:1,to:5,name:"Cargar el embudo",goal:"150 toques enviados, 0 follow-ups vencidos"},
-  {n:2,from:6,to:19,name:"Volumen de contacto",goal:"Leer el canal y hacer las primeras 4-6 entrevistas"},
-  {n:3,from:20,to:40,name:"Entrevistas a volumen",goal:"Llegar a 25-30 entrevistas registradas"},
-  {n:4,from:41,to:54,name:"Síntesis y oferta",goal:"Matriz de dolor cerrada y oferta v1 escrita"},
-  {n:5,from:55,to:75,name:"Construir expertise",goal:"Dominar el mecanismo que resuelve el dolor elegido"},
-  {n:6,from:76,to:90,name:"Pilotos",goal:"2 pilotos corriendo con baseline medido"},
+var FASES=[
+ {n:1,from:1,to:5,name:"Email (cerrado)",goal:"Experimento terminado — canal descartado desde Gmail personal"},
+ {n:2,from:6,to:19,name:"Arranque de llamadas",goal:"Llegar a 100 marcadas y leer el embudo por primera vez"},
+ {n:3,from:20,to:40,name:"Entrevistas a volumen",goal:"25-30 entrevistas calificadas registradas"},
+ {n:4,from:41,to:54,name:"Síntesis y oferta",goal:"Matriz de dolor cerrada y oferta v1 escrita"},
+ {n:5,from:55,to:75,name:"Construir expertise",goal:"Dominar el mecanismo que resuelve el dolor elegido"},
+ {n:6,from:76,to:90,name:"Pilotos",goal:"2 pilotos corriendo con baseline medido"}
 ];
 
-const ENT = [
-  "Rants de contractors sobre Angi/Thumbtack en Trustpilot y Reddit. 10 citas textuales.",
-  "1 episodio de podcast de dueños (Service Business Mastery / Masters of Home Service). 5 frases textuales.",
-  "Copy de agencias gringas del nicho (Scorpion, CraftJack, 99 Calls). Qué problema dicen resolver.",
-  "Ofertas de Indeed en tus metros: quién contrata técnicos vs oficina vs nadie.",
-  "Reviews de 1-2 estrellas de 5 shops. Un tema por shop, no una fila por review.",
-  "Demos de Housecall Pro y Jobber en YouTube. Qué hace el software por dentro.",
-  "Registro de licencias (FL DBPR / NC Board). Cómo se estructura un shop legalmente.",
-  "Foro Electrician Talk, sección de negocio. Vocabulario y quejas de dueños.",
-  "Facebook Ad Library: qué anuncian los shops de tu lista y con qué mensaje.",
-  "Releer el Language Doc completo de corrido. Sin escribir conclusiones todavía.",
-];
-
-const HITOS = {
-  1:{tag:"Día 1",tasks:["26 correos enviados — no mandes más hoy","Limpiar la lista de Apollo: fuera HVAC, industriales, staffing","Language Doc: 10 citas de rants sobre Angi"]},
-  5:{tag:"Revisión de ejecución",tasks:["¿Llegaste a 150 toques esta semana?","¿0 follow-ups vencidos?","Contar respuestas — NO sacar conclusiones todavía"]},
-  8:{tag:"Decisión del canal",tasks:["Con ~100 toques con F1 hecho, calcular % de respuesta","8%+ → sube a 35-40/día | 3-7% → suma formulario web | <3% → mata el email y prioriza teléfono","F2 de los primeros 26. Después del F2 no insistes más"]},
-  19:{tag:"Cierre de fase",tasks:["Escribir en una hoja: los 3 dolores que crees que existen","Guardarla y no volver a mirarla hasta la fase 4"]},
-  25:{tag:"Checkpoint entrevista #10",tasks:["¿Qué tema se repitió en 5 o más entrevistas?","¿Cuál se dijo con más rabia?","¿En cuántas había evidencia de haber pagado antes por resolverlo?","Desde la #11: mismo script, pero 3-4 min extra de extensores en ese tema"]},
-  28:{tag:"Checkpoint del sprint",tasks:["Revisar colchón acumulado y pipeline real","Decidir si el negocio ya necesita más horas o el empleo sigue igual"]},
-  40:{tag:"Corte de entrevistas",tasks:["Contar entrevistas válidas (50%+ homeowner)","Si vas por debajo de 20, extiende una semana antes de sintetizar"]},
-  41:{tag:"Matriz de dolor",tasks:["Filtrar el Language Doc solo por entrevistas","Llenar la matriz: menciones / intensidad / ya pagaron / revenue directo / lo puedo entregar solo"]},
-  45:{tag:"Elección del problema",tasks:["Elegir el dolor que cumple las 3: muchos + con emoción + ya pagaron","Escribirlo en las palabras de ellos, no en lenguaje de marketing"]},
-  50:{tag:"Oferta v1",tasks:["Una página: para quién / qué problema / qué entregas / en cuánto tiempo / cómo se mide / qué garantía"]},
-  53:{tag:"Enviar el summary",tasks:["Mandar el resumen prometido a todos los entrevistados","Marcar los 3-5 que más reaccionaron al dolor elegido — son tus candidatos a piloto"]},
-  55:{tag:"Definir el mecanismo",tasks:["Escribir el sistema paso a paso que resuelve el dolor, no el servicio","Ejemplo: captura del quote + 5 toques en 14 días + registro + reporte semanal"]},
-  68:{tag:"Construir en activo propio",tasks:["Montar el mecanismo completo de punta a punta en un caso propio","Documentar cada paso con capturas → este es tu SOP de entrega"]},
-  76:{tag:"Abrir pilotos",tasks:["Contactar a los candidatos marcados en el día 53","Contrato de una página, 30 días, métrica única y explícita"]},
-  78:{tag:"Baseline",tasks:["Medir el número base ANTES de tocar nada","Sin baseline no hay case study, solo anécdota"]},
-  90:{tag:"Revisión de los 90 días",tasks:["¿Cuál es el problema #1 y con cuánta evidencia?","¿A quién exactamente se lo vendo?","¿Qué entrego y cómo se mide?","¿Qué expertise domino y en qué nivel?","¿Qué pilotos corren y qué números llevan?"]},
+var HITOS={
+ 1:{tag:"Email",tasks:["Semana de email — cerrada"]},
+ 5:{tag:"Email",tasks:["150 correos enviados, 1 respuesta negativa"]},
+ 8:{tag:"Decisión",tasks:["Canal email descartado. Teléfono al centro.","Dialpad confirmó: persona natural OK y cold calling B2B manual permitido"]},
+ 9:{tag:"Primer día de llamadas",tasks:[
+   "Probar Dialpad: una llamada a tu propio número antes de arrancar",
+   "Abrir el tracker en la pestaña Llamadas y filtrar por Phoenix",
+   "9:20 arrancar por Phoenix (7:20 allá) — 12-15 marcadas",
+   "Pasar a Houston y Chicago cuando Phoenix se mueva",
+   "Loguear cada llamada que conectó en los 10 min siguientes"]},
+ 14:{tag:"Corte de 100 marcadas",tasks:[
+   "Calcular % de contacto, % agendó y % marcada a entrevista",
+   "Contacto bajo 10% → problema de horario o de lista, no del script",
+   "Contacto normal pero agendó bajo 10% → el problema es el pedido",
+   "No cambies el script antes de este corte"]},
+ 19:{tag:"Cierre de fase",tasks:["Escribir los 3 dolores que crees que existen","Guardarla y no mirarla hasta la fase 4"]},
+ 25:{tag:"Checkpoint entrevista #10",tasks:[
+   "¿Qué tema se repitió en 5 o más entrevistas?",
+   "¿Cuál se dijo con más rabia?",
+   "¿En cuántas había evidencia de haber pagado antes por resolverlo?",
+   "Desde la #11: mismo script, 3-4 min extra de extensores en ese tema"]},
+ 28:{tag:"Checkpoint del sprint",tasks:["Revisar colchón acumulado y pipeline real","Decidir si el negocio ya necesita más horas"]},
+ 40:{tag:"Corte de entrevistas",tasks:["Contar entrevistas válidas (50%+ homeowner)","Si vas bajo 20, extiende una semana antes de sintetizar"]},
+ 41:{tag:"Matriz de dolor",tasks:["Filtrar el Language Doc solo por entrevistas","Llenar: menciones / intensidad / ya pagaron / revenue directo / lo entrego solo"]},
+ 45:{tag:"Elección del problema",tasks:["Elegir el dolor que cumple las 3: muchos + con emoción + ya pagaron","Escribirlo en sus palabras, no en lenguaje de marketing"]},
+ 50:{tag:"Oferta v1",tasks:["Una página: para quién / qué problema / qué entregas / cuánto tarda / cómo se mide / garantía"]},
+ 53:{tag:"Enviar el summary",tasks:["Mandar el resumen prometido a todos los entrevistados","Marcar los 3-5 que más reaccionaron — candidatos a piloto"]},
+ 55:{tag:"Definir el mecanismo",tasks:["Escribir el sistema paso a paso que resuelve el dolor, no el servicio"]},
+ 68:{tag:"Construir en activo propio",tasks:["Montar el mecanismo de punta a punta en un caso propio","Documentar cada paso con capturas — este es tu SOP de entrega"]},
+ 76:{tag:"Abrir pilotos",tasks:["Contactar a los candidatos del día 53","Contrato de una página, 30 días, métrica única"]},
+ 78:{tag:"Baseline",tasks:["Medir el número base ANTES de tocar nada","Sin baseline no hay case study, solo anécdota"]},
+ 90:{tag:"Revisión de los 90 días",tasks:[
+   "¿Cuál es el problema #1 y con cuánta evidencia?","¿A quién exactamente se lo vendo?",
+   "¿Qué entrego y cómo se mide?","¿Qué expertise domino?","¿Qué pilotos corren y con qué números?"]}
 };
 
+var ENT=[
+ "Reviews de 1-2 estrellas de 5 shops. Un tema por shop.",
+ "1 episodio de podcast de dueños. 5 frases textuales.",
+ "Copy de agencias gringas del nicho. Qué problema dicen resolver.",
+ "Ofertas de Indeed en tus metros: quién contrata técnicos vs oficina.",
+ "Foro Electrician Talk, sección de negocio. Vocabulario de dueños.",
+ "Demos de Housecall Pro y Jobber. Qué hace el software por dentro.",
+ "Facebook Ad Library: qué anuncian los shops de tu lista.",
+ "Releer el Language Doc de corrido. Sin escribir conclusiones."
+];
+
 function buildDay(i){
-  const date = new Date(START); date.setDate(START.getDate()+i-1);
-  const dow = date.getDay();
-  const fase = FASES.find(f=>i>=f.from&&i<=f.to)||FASES[5];
-  const weekend = dow===0||dow===6;
-  if(HITOS[i]) return {i,date,fase,weekend,tag:HITOS[i].tag,tasks:HITOS[i].tasks};
-  if(weekend) return {i,date,fase,weekend,tag:"Fin de semana",
+  var date=new Date(START); date.setDate(START.getDate()+i-1);
+  var dow=date.getDay();
+  var fase=FASES.filter(function(f){return i>=f.from&&i<=f.to;})[0]||FASES[5];
+  var weekend=(dow===0||dow===6);
+  if(HITOS[i]) return {i:i,date:date,fase:fase,weekend:weekend,tag:HITOS[i].tag,tasks:HITOS[i].tasks};
+  if(weekend) return {i:i,date:date,fase:fase,weekend:weekend,tag:"Fin de semana",
     tasks: dow===6
-      ? ["Descanso. Opcional: 30 min armando la lista de la semana que viene"]
-      : ["Descanso. Revisar si quedó alguna respuesta sin contestar"]};
-  const ent = ENT[(i-1)%ENT.length];
-  if(fase.n<=2) return {i,date,fase,weekend,tag:null,tasks:[
-    "9:20 — Responder primero a quien haya contestado anoche",
-    "30 contactos nuevos, primera línea personalizada con algo real de su web",
-    "Follow-ups que tocan hoy (F1 a los 3 días, F2 a los 7). Van antes que los correos nuevos",
-    "Entrevistas agendadas — si entra una, todo lo demás cede",
+      ? ["Descanso. Opcional: 30 min preparando la lista de la semana"]
+      : ["Descanso. Revisar si quedó alguna devolución de llamada sin atender"]};
+  if(fase.n===1) return {i:i,date:date,fase:fase,weekend:weekend,tag:null,tasks:["Semana de email — cerrada"]};
+  var ent=ENT[(i-1)%ENT.length];
+  if(fase.n===2||fase.n===3) return {i:i,date:date,fase:fase,weekend:weekend,tag:null,tasks:[
+    "9:20 — Phoenix primero (7:20 allá), antes de que salgan a trabajos",
+    "30 marcadas manuales, rotando horario en los reintentos",
+    "Entrevistas agendadas — si entra una, las marcadas ceden",
+    "Loguear cada conexión en los 10 min siguientes, con cita textual",
     "Entendimiento: "+ent]};
-  if(fase.n===3) return {i,date,fase,weekend,tag:null,tasks:[
-    "Entrevistas primero. Si hay 3 agendadas, hoy no mandas correos",
-    "Log de cada entrevista dentro de los 10 min: dolores, citas textuales, intensidad 1-3, ¿ya pagó antes?",
-    "Pregunta de referido al cerrar cada llamada — vale por 30 correos",
-    "Outreach de mantenimiento con lo que sobre del bloque",
-    "Entendimiento: "+ent]};
-  if(fase.n===4) return {i,date,fase,weekend,tag:null,tasks:[
+  if(fase.n===4) return {i:i,date:date,fase:fase,weekend:weekend,tag:null,tasks:[
     "Transcribir y etiquetar las entrevistas que falten",
-    "Actualizar la matriz de dolor con lo nuevo",
-    "Seguir entrevistando si hay agendadas — la síntesis no cierra la puerta"]};
-  if(fase.n===5) return {i,date,fase,weekend,tag:null,tasks:[
-    "1 hora de la expertise elegida (solo esa, no las cinco rutas)",
-    "Aplicar lo aprendido al SOP de entrega: un paso documentado por día",
+    "Actualizar la matriz de dolor",
+    "Seguir entrevistando si hay agendadas"]};
+  if(fase.n===5) return {i:i,date:date,fase:fase,weekend:weekend,tag:null,tasks:[
+    "1 hora de la expertise elegida (solo esa)",
+    "Un paso del SOP de entrega documentado",
     "Conversaciones con candidatos a piloto"]};
-  return {i,date,fase,weekend,tag:null,tasks:[
+  return {i:i,date:date,fase:fase,weekend:weekend,tag:null,tasks:[
     "Entrega del piloto: ejecutar el mecanismo",
     "Registrar el número del día contra el baseline",
-    "Nota semanal al dueño del piloto — la comunicación es la mitad del servicio"]};
+    "Nota semanal al dueño del piloto"]};
 }
-
-const DIAS = Array.from({length:TOTAL},(_,k)=>buildDay(k+1));
+var DIAS=[]; for(var k=1;k<=TOTAL;k++) DIAS.push(buildDay(k));
 
 function todayIndex(){
-  const now=new Date();
-  const a=new Date(START.getFullYear(),START.getMonth(),START.getDate());
-  const b=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  return Math.min(Math.max(Math.round((b-a)/864e5)+1,1),TOTAL);
+  var n=new Date();
+  var a=new Date(START.getFullYear(),START.getMonth(),START.getDate());
+  var b=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var v=Math.round((b-a)/864e5)+1;
+  return Math.min(Math.max(v,1),TOTAL);
 }
 
-let state = {done:{},metrics:{},notes:{}};
-try{ const raw=localStorage.getItem(KEY); if(raw) state=JSON.parse(raw); }catch(e){}
+var SEED={done:{},notes:{},metrics:{
+  1:{emails:26},2:{emails:31},3:{emails:31},4:{emails:30},5:{emails:32}}};
+
+var state;
+try{ var raw=localStorage.getItem(KEY); state = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED)); }
+catch(e){ state=JSON.parse(JSON.stringify(SEED)); }
+if(!state.metrics) state.metrics={};
+if(!state.done) state.done={};
+if(!state.notes) state.notes={};
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
 
-let sel = todayIndex();
-const today = todayIndex();
-const fmt = d=>d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
-
-const dayDone = d=>d.tasks.every((_,k)=>state.done[d.i+":"+k]);
-const dayPart = d=>d.tasks.some((_,k)=>state.done[d.i+":"+k]);
+var sel=todayIndex();
+var today=todayIndex();
+function fmt(d){ return d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"}); }
+function dayDone(d){ return d.tasks.every(function(_,k){ return state.done[d.i+":"+k]; }); }
+function dayPart(d){ return d.tasks.some(function(_,k){ return state.done[d.i+":"+k]; }); }
 
 function totals(){
-  let t=0,r=0,e=0;
-  Object.values(state.metrics).forEach(m=>{t+=+m.toques||0;r+=+m.respuestas||0;e+=+m.entrevistas||0;});
-  return {t,r,e};
+  var dials=0,owners=0,booked=0,days=0;
+  Object.keys(state.metrics).forEach(function(k){
+    if(+k<9) return;
+    var m=state.metrics[k];
+    var d=+m.dials||0;
+    dials+=d; owners+=+m.owners||0; booked+=+m.booked||0;
+    if(d>0) days++;
+  });
+  return {dials:dials,owners:owners,booked:booked,days:days};
+}
+function pct(x){ return (x*100).toFixed(1)+"%"; }
+
+function field(l,v,goal,blue){
+  return '<div class="field"><div class="lbl">'+l+'</div><div class="val'+(blue?" blue":"")+'">'+v+
+         '</div><div class="goal">'+(goal||"")+'</div></div>';
+}
+function num(l,f,v){
+  return '<div><label>'+l+'</label><input type="number" inputmode="numeric" min="0" value="'+
+         (v==null?"":v)+'" oninput="metric(\''+f+'\',this.value)"></div>';
 }
 
 function render(){
-  document.getElementById("stamp").textContent = "Día "+today+" / 90";
+  document.getElementById("stamp").textContent="Día "+today+" / 90";
+  var t=totals();
+  var closed=DIAS.filter(dayDone).length;
+  var prom=t.days?Math.round(t.dials/t.days):0;
 
-  const {t,r,e} = totals();
-  const closed = DIAS.filter(dayDone).length;
-  const rate = t>0 ? ((r/t)*100).toFixed(1)+"%" : "—";
-  document.getElementById("fields").innerHTML =
-    field("Días cerrados",closed)+field("Toques",t)+field("Respuestas",r)+
-    field("% resp",rate)+field("Entrevistas",e,true);
+  document.getElementById("fields").innerHTML=
+    field("Marcadas",t.dials,"acumulado")+
+    field("Conversaciones",t.owners,"acumulado")+
+    field("Entrevistas",t.booked,"meta 1/día",true)+
+    field("Días cerrados",closed+"/"+TOTAL,"");
 
-  const g = document.getElementById("grid"); g.innerHTML="";
-  DIAS.forEach(day=>{
-    const b=document.createElement("button");
-    b.className="cell";
-    const full=dayDone(day), part=!full&&dayPart(day);
-    if(full)b.classList.add("full");
-    else if(part)b.classList.add("part");
-    else if(day.i<today&&!day.weekend)b.classList.add("late");
-    if(day.weekend&&!full&&!part)b.classList.add("wknd");
-    if(day.i===today)b.classList.add("today");
-    if(day.i===sel)b.classList.add("sel");
+  var cCon=t.dials?t.owners/t.dials:0;
+  var cAge=t.owners?t.booked/t.owners:0;
+  var cTot=t.dials?t.booked/t.dials:0;
+
+  var rows=[
+    ["Marcadas",t.dials,META.dials+"/día",null],
+    ["Promedio por día activo",prom,META.dials+"/día",t.days?(prom>=META.dials?"ok":"low"):null],
+    ["Conversaciones con dueño",t.owners,META.owners+"/día",null],
+    ["% de contacto",t.dials?pct(cCon):"—","18-30%",t.dials<40?null:(cCon>=0.18?"ok":"low")],
+    ["Entrevistas agendadas",t.booked,META.booked+"/día",null],
+    ["% agendó (de conversaciones)",t.owners?pct(cAge):"—","12-25%",t.owners<15?null:(cAge>=0.12?"ok":"low")],
+    ["% marcada a entrevista",t.dials?pct(cTot):"—","3-6%",t.dials<100?null:(cTot>=0.03?"ok":"low")]
+  ];
+  document.getElementById("funnel").innerHTML=rows.map(function(r){
+    return '<div class="frow'+(r[3]?" "+r[3]:"")+'"><span>'+r[0]+'</span><span class="n">'+
+           r[1]+'</span><span class="g">'+r[2]+'</span></div>';
+  }).join("");
+
+  var dg;
+  if(t.dials<40){
+    dg="Llevas <b>"+t.dials+"</b> de las 100 marcadas que hacen falta para leer el embudo. "+
+       "Hasta ahí solo mides ejecución: ¿marcaste tus 30 hoy? Nada más. No toques el script ni la lista todavía.";
+  } else if(cCon<0.18){
+    dg="Tu <b>% de contacto va bajo ("+pct(cCon)+")</b>. Eso no es problema de script — nadie lo ha oído. "+
+       "Es horario o lista: mueve más volumen a la ventana temprana de Phoenix y revisa cuántos números salen malos.";
+  } else if(t.owners>=15 && cAge<0.12){
+    dg="Estás <b>conectando bien ("+pct(cCon)+")</b> pero agendando poco ("+pct(cAge)+"). El canal funciona; "+
+       "el problema está en el pedido. Ahí sí vale ajustar cómo planteas los 15 minutos — un cambio a la vez.";
+  } else if(t.dials>=100){
+    dg="Embudo sano: contacto "+pct(cCon)+", agendó "+pct(cAge)+". El sistema funciona. "+
+       "A partir de aquí lo único que mueve la aguja es <b>volumen constante</b>, no optimización.";
+  } else {
+    dg="Contacto en "+pct(cCon)+", dentro de rango. Sigue acumulando hasta 100 marcadas antes de "+
+       "sacar conclusiones sobre la tasa de agendamiento.";
+  }
+  document.getElementById("diag").innerHTML=dg;
+
+  var g=document.getElementById("grid"); g.innerHTML="";
+  DIAS.forEach(function(day){
+    var b=document.createElement("button"); b.className="cell";
+    var full=dayDone(day), part=(!full&&dayPart(day));
+    if(full) b.className+=" full"; else if(part) b.className+=" part";
+    else if(day.i<today&&!day.weekend) b.className+=" late";
+    if(day.weekend&&!full&&!part) b.className+=" wknd";
+    if(day.i===today) b.className+=" today";
+    if(day.i===sel) b.className+=" sel";
     b.title="Día "+day.i;
-    b.onclick=()=>{sel=day.i;render();};
+    b.onclick=function(){ sel=day.i; render(); };
     g.appendChild(b);
   });
 
-  const d=DIAS[sel-1];
-  document.getElementById("fase").innerHTML =
+  var d=DIAS[sel-1];
+  document.getElementById("fase").innerHTML=
     '<span class="n">F'+d.fase.n+'</span><span class="name">'+d.fase.name+
     '</span><span class="goal">· '+d.fase.goal+'</span>';
 
-  const m=state.metrics[sel]||{};
-  let html = '<div class="dayhead"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+
-    '<span class="daynum">Nº '+String(d.i).padStart(2,"0")+'</span>'+
+  var m=state.metrics[sel]||{};
+  var html='<div class="dayhead"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+
+    '<span class="daynum">Nº '+(""+d.i).padStart(2,"0")+'</span>'+
     '<span class="daydate">'+fmt(d.date)+'</span>'+
     (d.tag?'<span class="tag">'+d.tag+'</span>':'')+
     '</div><div class="nav">'+
     '<button onclick="go(-1)">←</button><button onclick="goToday()">Hoy</button><button onclick="go(1)">→</button>'+
     '</div></div><ul class="tasks">';
-  d.tasks.forEach((task,k)=>{
-    const on = !!state.done[d.i+":"+k];
-    html += '<li><button class="task'+(on?" on":"")+'" onclick="toggle('+k+')">'+
+  d.tasks.forEach(function(task,k){
+    var on=!!state.done[d.i+":"+k];
+    html+='<li><button class="task'+(on?" on":"")+'" onclick="toggle('+k+')">'+
       '<span class="box">'+(on?"✓":"")+'</span><span class="txt">'+task+'</span></button></li>';
   });
-  html += '</ul><div class="metrics">'+
-    num("Toques","toques",m.toques)+num("Respuestas","respuestas",m.respuestas)+num("Entrevistas","entrevistas",m.entrevistas)+
-    '</div><div class="notes"><label>Lo que aprendiste hoy</label>'+
-    '<textarea rows="3" placeholder="Citas textuales, patrones, con quién hablaste…" '+
+  html+='</ul><div class="metrics">'+
+    num("Marcadas","dials",m.dials)+num("Conversaciones","owners",m.owners)+num("Agendadas","booked",m.booked)+
+    '</div><div class="notes"><label>Citas textuales de hoy</label>'+
+    '<textarea rows="3" placeholder="Las palabras exactas que usó. No tu resumen." '+
     'oninput="note(this.value)">'+(state.notes[sel]||"")+'</textarea></div>';
-  document.getElementById("daycard").innerHTML = html;
+  document.getElementById("daycard").innerHTML=html;
 }
 
-function field(l,v,blue){return '<div class="field"><div class="lbl">'+l+'</div><div class="val'+(blue?" blue":"")+'">'+v+'</div></div>';}
-function num(l,f,v){return '<div><label>'+l+'</label><input type="number" inputmode="numeric" min="0" value="'+(v??"")+'" oninput="metric(\''+f+'\',this.value)"></div>';}
-
-window.toggle=(k)=>{const key=sel+":"+k; if(state.done[key])delete state.done[key];else state.done[key]=1; save(); render();};
-window.metric=(f,v)=>{state.metrics[sel]={...(state.metrics[sel]||{}),[f]:v===""?"":+v}; save();
-  const {t,r,e}=totals(); const rate=t>0?((r/t)*100).toFixed(1)+"%":"—";
-  document.getElementById("fields").innerHTML=field("Días cerrados",DIAS.filter(dayDone).length)+field("Toques",t)+field("Respuestas",r)+field("% resp",rate)+field("Entrevistas",e,true);};
-window.note=(v)=>{state.notes[sel]=v; save();};
-window.go=(dir)=>{sel=Math.min(Math.max(sel+dir,1),TOTAL); render();};
-window.goToday=()=>{sel=today; render();};
+window.toggle=function(k){ var key=sel+":"+k; if(state.done[key]) delete state.done[key]; else state.done[key]=1; save(); render(); };
+window.metric=function(f,v){ var m=state.metrics[sel]||{}; m[f]=(v===""?"":+v); state.metrics[sel]=m; save(); render(); };
+window.note=function(v){ state.notes[sel]=v; save(); };
+window.go=function(d){ sel=Math.min(Math.max(sel+d,1),TOTAL); render(); };
+window.goToday=function(){ sel=today; render(); };
 
 render();
 </script>
